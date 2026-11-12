@@ -26,6 +26,22 @@ namespace GhostScreenGuard
         }
     }
 
+    public class KnownMonitorEntry
+    {
+        public string DeviceName { get; set; }
+        public string Description { get; set; }
+        public int Left { get; set; }
+        public int Top { get; set; }
+        public int Right { get; set; }
+        public int Bottom { get; set; }
+
+        public KnownMonitorEntry()
+        {
+            DeviceName = "";
+            Description = "Generic PnP Monitor";
+        }
+    }
+
     public class GuardConfig
     {
         public int PollIntervalMs { get; set; }
@@ -47,6 +63,7 @@ namespace GhostScreenGuard
         public int CustomBottom { get; set; }
 
         public List<MonitorRule> MonitorRules { get; set; }
+        public List<KnownMonitorEntry> KnownMonitors { get; set; }
 
         public GuardConfig()
         {
@@ -69,6 +86,7 @@ namespace GhostScreenGuard
             CustomBottom = 1440;
 
             MonitorRules = new List<MonitorRule>();
+            KnownMonitors = new List<KnownMonitorEntry>();
         }
 
         public static string GetConfigFilePath()
@@ -115,6 +133,41 @@ namespace GhostScreenGuard
             });
         }
 
+        public bool UpsertKnownMonitor(string deviceName, string description, int left, int top, int right, int bottom)
+        {
+            if (KnownMonitors == null)
+            {
+                KnownMonitors = new List<KnownMonitorEntry>();
+            }
+            foreach (var k in KnownMonitors)
+            {
+                if (string.Equals(k.DeviceName, deviceName, StringComparison.OrdinalIgnoreCase))
+                {
+                    bool changed = (k.Left != left || k.Top != top || k.Right != right || k.Bottom != bottom);
+                    if (!string.IsNullOrEmpty(description) && description != "Generic PnP Monitor" && k.Description != description)
+                    {
+                        k.Description = description;
+                        changed = true;
+                    }
+                    k.Left = left;
+                    k.Top = top;
+                    k.Right = right;
+                    k.Bottom = bottom;
+                    return changed;
+                }
+            }
+            KnownMonitors.Add(new KnownMonitorEntry
+            {
+                DeviceName = deviceName,
+                Description = string.IsNullOrEmpty(description) ? "Secondary Monitor" : description,
+                Left = left,
+                Top = top,
+                Right = right,
+                Bottom = bottom
+            });
+            return true;
+        }
+
         public void Save()
         {
             try
@@ -147,6 +200,18 @@ namespace GhostScreenGuard
                         sb.AppendLine("    \"" + EscapeJson(r.DeviceName) + "\": \"" + r.Mode.ToString() + "\"" + comma);
                     }
                 }
+                sb.AppendLine("  },");
+                sb.AppendLine("  \"KnownMonitors\": {");
+                if (KnownMonitors != null)
+                {
+                    for (int i = 0; i < KnownMonitors.Count; i++)
+                    {
+                        var k = KnownMonitors[i];
+                        string comma = (i < KnownMonitors.Count - 1) ? "," : "";
+                        string val = k.Left + "," + k.Top + "," + k.Right + "," + k.Bottom + "|" + (k.Description ?? "Secondary Monitor");
+                        sb.AppendLine("    \"" + EscapeJson(k.DeviceName) + "\": \"" + EscapeJson(val) + "\"" + comma);
+                    }
+                }
                 sb.AppendLine("  }");
                 sb.AppendLine("}");
                 File.WriteAllText(path, sb.ToString(), Encoding.UTF8);
@@ -169,6 +234,7 @@ namespace GhostScreenGuard
 
                 string[] lines = File.ReadAllLines(path, Encoding.UTF8);
                 bool inMonitorModes = false;
+                bool inKnownMonitors = false;
 
                 foreach (string rawLine in lines)
                 {
@@ -176,6 +242,13 @@ namespace GhostScreenGuard
                     if (line.StartsWith("\"MonitorModes\""))
                     {
                         inMonitorModes = true;
+                        inKnownMonitors = false;
+                        continue;
+                    }
+                    if (line.StartsWith("\"KnownMonitors\""))
+                    {
+                        inKnownMonitors = true;
+                        inMonitorModes = false;
                         continue;
                     }
                     if (inMonitorModes)
@@ -194,6 +267,41 @@ namespace GhostScreenGuard
                             if (Enum.TryParse(v, true, out parsedMode))
                             {
                                 cfg.SetModeForMonitor(k, k, parsedMode);
+                            }
+                        }
+                        continue;
+                    }
+                    if (inKnownMonitors)
+                    {
+                        if (line.StartsWith("}"))
+                        {
+                            inKnownMonitors = false;
+                            continue;
+                        }
+                        int colonIdx = line.IndexOf(':');
+                        if (colonIdx > 0)
+                        {
+                            string devName = Unquote(line.Substring(0, colonIdx).Trim());
+                            string rawVal = Unquote(line.Substring(colonIdx + 1).Trim().TrimEnd(','));
+                            string coordsPart = rawVal;
+                            string descPart = "Secondary Monitor";
+                            int pipeIdx = rawVal.IndexOf('|');
+                            if (pipeIdx >= 0)
+                            {
+                                coordsPart = rawVal.Substring(0, pipeIdx);
+                                descPart = rawVal.Substring(pipeIdx + 1);
+                            }
+                            string[] parts = coordsPart.Split(',');
+                            if (parts.Length == 4)
+                            {
+                                int l, t, r, b;
+                                if (int.TryParse(parts[0], out l) &&
+                                    int.TryParse(parts[1], out t) &&
+                                    int.TryParse(parts[2], out r) &&
+                                    int.TryParse(parts[3], out b))
+                                {
+                                    cfg.UpsertKnownMonitor(devName, descPart, l, t, r, b);
+                                }
                             }
                         }
                         continue;
