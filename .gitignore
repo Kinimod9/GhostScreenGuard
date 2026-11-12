@@ -1,0 +1,15 @@
+# Build artifacts
+bin/
+obj/
+dist/
+*.pdb
+*.user
+*.suo
+
+# Local user configuration
+settings.json
+
+# IDE folders
+.vs/
+.vscode/
+.idea/
