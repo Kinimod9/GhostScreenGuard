@@ -17,7 +17,7 @@ Click below to download the latest executable directly — ready to run with zer
 [![Latest Release](https://img.shields.io/github/v/release/Kinimod9/GhostScreenGuard?style=for-the-badge&color=blue)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-*~25 KB portable standalone executable • No installer or administrator rights required • 0.00% idle CPU.*
+*~48 KB portable standalone executable • No installer or administrator rights required • 0.00% idle CPU.*
 
 </div>
 
@@ -47,7 +47,7 @@ Modern DisplayPort and HDMI monitors (as well as connected TVs) maintain their H
 - **⚙️ Configurable Screen Values & Per-Monitor Modes (GUI):**  
   Double-click the tray icon to inspect all detected displays, override modes (`Auto DDC/CI`, `Always Active`, `Always Ghost`), or configure custom pixel boundary coordinates (`Min X`, `Min Y`, `Max X`, `Max Y`).
 - **🪶 Zero Dependencies & Lightweight:**  
-  Written in pure C# / Win32 P/Invoke (~25 KB executable). CPU usage is `0.00%` at idle and uses only ~24 MB RAM.
+  Written in pure C# / Win32 P/Invoke (~48 KB executable). CPU usage is `0.00%` at idle and uses only ~24 MB RAM.
 
 ---
 
