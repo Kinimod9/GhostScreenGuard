@@ -1,8 +1,25 @@
 # 🛡️ GhostScreenGuard
 
-**Prevents your mouse cursor, windows, and Windows Aero Snap from disappearing onto powered-off secondary monitors ("Ghost Screens") by automatically detecting monitor power states via DDC/CI.**
+**Stop your mouse cursor, windows, and Windows Aero Snap from wandering onto powered-off secondary monitors ("Ghost Screens") by automatically detecting monitor power states via DDC/CI.**
 
-*(🇩🇪 [Deutsche Beschreibung weiter unten](#-deutsche-beschreibung))*
+*(🇩🇪 [Deutsche Beschreibung & Direkt-Download weiter unten](#-deutsche-beschreibung))*
+
+---
+
+<div align="center">
+
+### 📥 Direct Download (Precompiled Standalone Executable)
+
+Click below to download the latest executable directly — ready to run with zero installation:
+
+[![Download GhostScreenGuard.exe](https://img.shields.io/badge/Download-GhostScreenGuard.exe_(Direct)-22c55e?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard.exe)
+[![Download ZIP](https://img.shields.io/badge/Download-.ZIP_Archive-38bdf8?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard-v1.0.0-Windows-x64.zip)
+[![Latest Release](https://img.shields.io/github/v/release/Kinimod9/GhostScreenGuard?style=for-the-badge&color=blue)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+
+*~25 KB portable standalone executable • No installer or administrator rights required • 0.00% idle CPU.*
+
+</div>
 
 ---
 
@@ -13,36 +30,40 @@ Modern DisplayPort and HDMI monitors (as well as connected TVs) maintain their H
 2. **Windows and dialogs** get pushed onto the powered-off screen and cannot be seen.
 3. Dragging a window to the top edge triggers **Windows Aero Snap (Maximize)** onto the dark upper monitor instead of your main display.
 
+---
+
 ## ✨ Key Features
 
 - **🔌 Automatic DDC/CI Power Detection (`VCP 0xD6`):**  
-  Queries hardware monitor power states (`dxva2.dll`) every 2 seconds. As soon as you turn your secondary monitor **ON**, the border unlocks automatically. Turn it **OFF**, and the barrier activates immediately.
+  Queries hardware monitor power states (`dxva2.dll`) over the DisplayPort/HDMI AUX channel. As soon as you turn your secondary monitor **ON**, the border unlocks automatically. Turn it **OFF**, and the barrier activates immediately.
 - **🔒 Dual-Layer Cursor Lock (`ClipCursor` + `WH_MOUSE_LL`):**  
-  Locks the cursor inside your active monitor bounds directly inside the Windows kernel (`ClipCursor`), backed by a low-level mouse hook.
+  Locks the cursor inside your active monitor bounds directly inside the Windows kernel (`ClipCursor`), backed by an asynchronous low-level mouse hook.
 - **🪟 Active Window Guard & Auto-Rescue:**  
-  Prevents windows from being dragged or dropped onto powered-off monitors. When a secondary monitor is turned off, any windows left on it are automatically rescued back onto your main screen.
+  Prevents windows from being dragged or dropped onto powered-off monitors. When a secondary monitor turns off, any windows left on it are automatically rescued back onto your main screen.
 - **🚀 Smart Aero Snap Redirection:**  
   If Windows Aero Snap attempts to maximize a window onto a powered-off monitor above your primary screen, GhostScreenGuard intercepts it in real time (`EVENT_OBJECT_LOCATIONCHANGE`) and maximizes the window on your active primary screen instead.
 - **📐 Windows 11 Snap Layouts Compatible:**  
   Allows your cursor to reach the exact top edge (`Y = 0`) while dragging so the **Windows 11 Snap Layouts bar** at the top of your screen remains 100% functional.
 - **⚙️ Configurable Screen Values & Per-Monitor Modes (GUI):**  
   Double-click the tray icon to inspect all detected displays, override modes (`Auto DDC/CI`, `Always Active`, `Always Ghost`), or configure custom pixel boundary coordinates (`Min X`, `Min Y`, `Max X`, `Max Y`).
-- **🪶 Zero Dependencies:**  
-  Written in pure C# / Win32 P/Invoke (~25 KB executable). Compiles out-of-the-box on any Windows 10/11 PC using the built-in .NET compiler—no Visual Studio or third-party installers required.
+- **🪶 Zero Dependencies & Lightweight:**  
+  Written in pure C# / Win32 P/Invoke (~25 KB executable). CPU usage is `0.00%` at idle and uses only ~24 MB RAM.
 
 ---
 
-## 🚀 Quick Start (Build & Run)
+## 🚀 Quick Start
 
-Clone the repository and run the included PowerShell build script:
+### Option A: Download Executable (Recommended)
+👉 **[Download GhostScreenGuard.exe](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard.exe)**  
+Just run the executable. It starts directly in your system tray beside the Windows clock.
 
+### Option B: Build from Source
+Clone the repository and run the PowerShell build script:
 ```powershell
 git clone https://github.com/Kinimod9/GhostScreenGuard.git
 cd GhostScreenGuard
 .\build.ps1 -Run
 ```
-
-The compiled executable is placed in `dist\GhostScreenGuard.exe`.
 
 ---
 
@@ -53,6 +74,19 @@ Moderne Monitore und Fernseher (über DisplayPort oder HDMI) halten das Signal f
 - Der **Mauszeiger** verschwindet im Nichts.
 - **Fenster** rutschen auf den dunklen Bildschirm.
 - Die **Windows-Großmach-Funktion (Aero Snap)** schiebt Fenster beim Ziehen an den oberen Rand versehentlich auf den ausgeschalteten oberen Bildschirm.
+
+---
+
+### 📥 Direkt-Download (Fertige .exe)
+
+Klicke einfach auf den Download-Button, um die fertige Anwendung herunterzuladen:
+
+[![GhostScreenGuard.exe herunterladen](https://img.shields.io/badge/Download-GhostScreenGuard.exe_(Kostenlos)-22c55e?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard.exe)
+[![ZIP Archiv herunterladen](https://img.shields.io/badge/Download-.ZIP_Archiv-38bdf8?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard-v1.0.0-Windows-x64.zip)
+
+*(Sofort startklar als portable .exe — keine Installation und keine Administratorrechte nötig).*
+
+---
 
 ### ✨ Funktionen von GhostScreenGuard
 1. **Vollautomatische DDC/CI-Erkennung (`VCP 0xD6`):**  
@@ -67,15 +101,6 @@ Moderne Monitore und Fernseher (über DisplayPort oder HDMI) halten das Signal f
    - Wahlweise automatischer Modus (`Auto DDC/CI`), dauerhafte Freigabe (`Immer Frei`) oder dauerhafte Sperre (`Immer Gesperrt`).
    - Frei einstellbare Bildschirm-Grenzwerte (`Links Min X`, `Oben Min Y`, `Rechts Max X`, `Unten Max Y`).
    - Autostart mit Windows per Klick aktivierbar.
-
-### 🛠️ Kompilieren & Starten
-Auf jedem Windows 10/11 PC ohne Zusatzsoftware direkt in PowerShell ausführbar:
-
-```powershell
-git clone https://github.com/Kinimod9/GhostScreenGuard.git
-cd GhostScreenGuard
-.\build.ps1 -Run
-```
 
 ---
 
