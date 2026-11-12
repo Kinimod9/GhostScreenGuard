@@ -245,26 +245,6 @@ namespace GhostScreenGuard
                 _iconPaused = CreateMonitorBadgeIcon(Color.FromArgb(251, 191, 36), Color.FromArgb(217, 119, 6), false);
 
                 _config = GuardConfig.Load();
-                if (_config.KnownMonitors != null)
-                {
-                    foreach (var km in _config.KnownMonitors)
-                    {
-                        if (!string.IsNullOrEmpty(km.DeviceName))
-                        {
-                            _knownSecondaryMonitors[km.DeviceName] = new DetectedMonitorInfo
-                            {
-                                DeviceName = km.DeviceName,
-                                Description = km.Description,
-                                IsPrimary = false,
-                                IsConnected = false,
-                                Bounds = new RECT { left = km.Left, top = km.Top, right = km.Right, bottom = km.Bottom },
-                                DdcSupported = true,
-                                VcpPowerValue = 5,
-                                IsConsideredActive = false
-                            };
-                        }
-                    }
-                }
                 UpdateMonitorState(null);
 
                 _statusItem = new ToolStripMenuItem("Checking status...") { Enabled = false };
@@ -900,7 +880,6 @@ namespace GhostScreenGuard
 
                 int minX = int.MaxValue, minY = int.MaxValue, maxX = int.MinValue, maxY = int.MinValue;
                 int ghostCount = 0;
-                int totalOffCount = 0;
 
                 foreach (var d in detected)
                 {
@@ -914,33 +893,6 @@ namespace GhostScreenGuard
                     else
                     {
                         ghostCount++;
-                        totalOffCount++;
-                    }
-                }
-
-                // Append any previously known secondary monitors that are currently Hard-Off (HPD disconnected in Windows)
-                foreach (var kvp in _knownSecondaryMonitors)
-                {
-                    if (!connectedDevices.Contains(kvp.Key))
-                    {
-                        var prev = kvp.Value;
-                        MonitorGuardMode discMode = _config.GetModeForMonitor(prev.DeviceName);
-                        bool discActive = (discMode == MonitorGuardMode.AlwaysActive);
-                        if (!discActive)
-                        {
-                            totalOffCount++;
-                        }
-                        detected.Add(new DetectedMonitorInfo
-                        {
-                            DeviceName = prev.DeviceName,
-                            Description = prev.Description,
-                            IsPrimary = false,
-                            IsConnected = false,
-                            Bounds = prev.Bounds,
-                            DdcSupported = true,
-                            VcpPowerValue = 5,
-                            IsConsideredActive = discActive
-                        });
                     }
                 }
 
@@ -981,7 +933,6 @@ namespace GhostScreenGuard
 
                 _lastDetectedMonitors = detected;
                 _ghostMonitorCount = ghostCount;
-                _offMonitorCount = totalOffCount;
                 _hasGhostMonitors = (ghostCount > 0);
 
                 if (_config.AutoRescueWindowsOnPowerOff && _ghostMonitorCount > _lastGhostMonitorCount)
@@ -1015,17 +966,16 @@ namespace GhostScreenGuard
                 tooltipText = "GhostScreenGuard: PAUSED";
                 targetIcon = _iconPaused;
             }
-            else if (_hasGhostMonitors || _offMonitorCount > 0 || _config.CustomBoundsEnabled)
+            else if (_hasGhostMonitors || _config.CustomBoundsEnabled)
             {
-                int offCnt = Math.Max(_ghostMonitorCount, _offMonitorCount);
-                string monLabel = (offCnt <= 1) ? "1 Monitor off" : (offCnt + " Monitors off");
+                string monLabel = (_ghostMonitorCount <= 1) ? "1 Monitor off" : (_ghostMonitorCount + " Monitors off");
                 statusText = "Status: ACTIVE (" + monLabel + " - Guarding)";
                 tooltipText = "GhostScreenGuard: ACTIVE (" + monLabel + ")";
                 targetIcon = _iconActiveGuard;
             }
             else
             {
-                statusText = "Status: READY (All Monitors on)";
+                statusText = "Status: READY (No Ghost Screens)";
                 tooltipText = "GhostScreenGuard: READY (Monitor on)";
                 targetIcon = _iconReady;
             }
