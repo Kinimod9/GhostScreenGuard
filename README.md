@@ -104,17 +104,6 @@ Klicke einfach auf den Download-Button, um die fertige Anwendung herunterzuladen
 
 ---
 
-## 👥 Contributors
-
-| Contributor | Role |
-|---|---|
-| [**Kinimod9**](https://github.com/Kinimod9) | Author & maintainer – idea, hardware testing, project direction |
-| [**Antigravity CLI**](https://antigravity.google) (Google) | AI coding assistant – implementation, debugging & documentation support |
-
-*🇩🇪 GhostScreenGuard wurde von Kinimod9 mit Unterstützung des KI-Coding-Assistenten **Antigravity CLI** von Google entwickelt.*
-
----
-
 ## 📄 License
 
 Licensed under the [MIT License](LICENSE).
