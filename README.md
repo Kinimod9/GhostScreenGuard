@@ -1,23 +1,44 @@
+<div align="center">
+
 # 🛡️ GhostScreenGuard
 
 **Stop your mouse cursor, windows, and Windows Aero Snap from wandering onto powered-off secondary monitors ("Ghost Screens") by automatically detecting monitor power states via DDC/CI.**
+
+<p>
+  <a href="https://github.com/Kinimod9/GhostScreenGuard/releases/latest">
+    <img src="https://img.shields.io/github/v/release/Kinimod9/GhostScreenGuard?style=flat-square&logo=github&label=Release&color=2563eb" alt="Latest Release">
+  </a>
+  <a href="https://github.com/Kinimod9/GhostScreenGuard/releases">
+    <img src="https://img.shields.io/github/downloads/Kinimod9/GhostScreenGuard/total?style=flat-square&logo=github&label=Downloads&color=16a34a" alt="Total Downloads">
+  </a>
+  <a href="https://github.com/Kinimod9/GhostScreenGuard/actions/workflows/build.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Kinimod9/GhostScreenGuard/build.yml?style=flat-square&logo=githubactions&logoColor=white&label=Build" alt="Build Status">
+  </a>
+  <img src="https://img.shields.io/badge/Windows-10_%2F_11-0078d4?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zIDNoOC41djguNUgzVjN6bTkuNSAwSDIxdjguNWgtOC41VjN6TTMgMTIuNWg4LjVWMjFIM3YtOC41em05LjUgMEgyMVYyMWgtOC41di04LjV6Ii8%2BPC9zdmc%2B" alt="Windows 10 / 11">
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-eab308?style=flat-square" alt="License: MIT">
+  </a>
+</p>
 
 *(🇩🇪 [Deutsche Beschreibung & Direkt-Download weiter unten](#-deutsche-beschreibung))*
 
 ---
 
-<div align="center">
+### 📥 Direct Download
 
-### 📥 Direct Download (Precompiled Standalone Executable)
+Ready to run — no installation or administrator rights required.
 
-Click below to download the latest executable directly — ready to run with zero installation:
+<p>
+  <a href="https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard.exe">
+    <img src="https://img.shields.io/badge/Download-GhostScreenGuard.exe-16a34a?style=for-the-badge&labelColor=1f2937&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zIDNoOC41djguNUgzVjN6bTkuNSAwSDIxdjguNWgtOC41VjN6TTMgMTIuNWg4LjVWMjFIM3YtOC41em05LjUgMEgyMVYyMWgtOC41di04LjV6Ii8%2BPC9zdmc%2B" alt="Download GhostScreenGuard.exe" height="34">
+  </a>
+  &nbsp;
+  <a href="https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard-Windows-x64.zip">
+    <img src="https://img.shields.io/badge/Download-Portable_.zip-0284c7?style=for-the-badge&labelColor=1f2937&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMCA2aC04bC0yLTJINGMtMS4xIDAtMiAuOS0yIDJ2MTJjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY4YzAtMS4xLS45LTItMi0yem0tMiA2aC0ydjJoMnYyaC0ydjJoLTJ2LTJoMnYtMmgtMnYtMmgydi0yaC0yVjhoMnYyaDJ2MnoiLz48L3N2Zz4%3D" alt="Download Portable ZIP" height="34">
+  </a>
+</p>
 
-[![Download GhostScreenGuard.exe](https://img.shields.io/badge/Download-GhostScreenGuard.exe_(Direct)-22c55e?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard.exe)
-[![Download ZIP](https://img.shields.io/badge/Download-.ZIP_Archive-38bdf8?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard-Windows-x64.zip)
-[![Latest Release](https://img.shields.io/github/v/release/Kinimod9/GhostScreenGuard?style=for-the-badge&color=blue)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-
-*~48 KB portable standalone executable • No installer or administrator rights required • 0.00% idle CPU.*
+<sub>~48 KB standalone <code>.exe</code> • ~21 KB <code>.zip</code> archive • 0.00% idle CPU • <a href="https://github.com/Kinimod9/GhostScreenGuard/releases">All Releases</a></sub>
 
 </div>
 
@@ -77,14 +98,25 @@ Moderne Monitore und Fernseher (über DisplayPort oder HDMI) halten das Signal f
 
 ---
 
-### 📥 Direkt-Download (Fertige .exe)
+<div align="center">
 
-Klicke einfach auf den Download-Button, um die fertige Anwendung herunterzuladen:
+### 📥 Direkt-Download
 
-[![GhostScreenGuard.exe herunterladen](https://img.shields.io/badge/Download-GhostScreenGuard.exe_(Kostenlos)-22c55e?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard.exe)
-[![ZIP Archiv herunterladen](https://img.shields.io/badge/Download-.ZIP_Archiv-38bdf8?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard-Windows-x64.zip)
+Sofort startklar — keine Installation und keine Administratorrechte nötig.
 
-*(Sofort startklar als portable .exe — keine Installation und keine Administratorrechte nötig).*
+<p>
+  <a href="https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard.exe">
+    <img src="https://img.shields.io/badge/Herunterladen-GhostScreenGuard.exe-16a34a?style=for-the-badge&labelColor=1f2937&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zIDNoOC41djguNUgzVjN6bTkuNSAwSDIxdjguNWgtOC41VjN6TTMgMTIuNWg4LjVWMjFIM3YtOC41em05LjUgMEgyMVYyMWgtOC41di04LjV6Ii8%2BPC9zdmc%2B" alt="GhostScreenGuard.exe herunterladen" height="34">
+  </a>
+  &nbsp;
+  <a href="https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard-Windows-x64.zip">
+    <img src="https://img.shields.io/badge/Herunterladen-Portable_.zip-0284c7?style=for-the-badge&labelColor=1f2937&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMCA2aC04bC0yLTJINGMtMS4xIDAtMiAuOS0yIDJ2MTJjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY4YzAtMS4xLS45LTItMi0yem0tMiA2aC0ydjJoMnYyaC0ydjJoLTJ2LTJoMnYtMmgtMnYtMmgydi0yaC0yVjhoMnYyaDJ2MnoiLz48L3N2Zz4%3D" alt="Portable .zip herunterladen" height="34">
+  </a>
+</p>
+
+<sub>~48 KB eigenständige <code>.exe</code> • ~21 KB <code>.zip</code>-Archiv • 0,00 % CPU im Leerlauf • <a href="https://github.com/Kinimod9/GhostScreenGuard/releases">Alle Releases</a></sub>
+
+</div>
 
 ---
 
