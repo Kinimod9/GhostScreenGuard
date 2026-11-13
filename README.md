@@ -13,7 +13,7 @@
 Click below to download the latest executable directly — ready to run with zero installation:
 
 [![Download GhostScreenGuard.exe](https://img.shields.io/badge/Download-GhostScreenGuard.exe_(Direct)-22c55e?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard.exe)
-[![Download ZIP](https://img.shields.io/badge/Download-.ZIP_Archive-38bdf8?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard-v1.0.0-Windows-x64.zip)
+[![Download ZIP](https://img.shields.io/badge/Download-.ZIP_Archive-38bdf8?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard-Windows-x64.zip)
 [![Latest Release](https://img.shields.io/github/v/release/Kinimod9/GhostScreenGuard?style=for-the-badge&color=blue)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
@@ -82,7 +82,7 @@ Moderne Monitore und Fernseher (über DisplayPort oder HDMI) halten das Signal f
 Klicke einfach auf den Download-Button, um die fertige Anwendung herunterzuladen:
 
 [![GhostScreenGuard.exe herunterladen](https://img.shields.io/badge/Download-GhostScreenGuard.exe_(Kostenlos)-22c55e?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard.exe)
-[![ZIP Archiv herunterladen](https://img.shields.io/badge/Download-.ZIP_Archiv-38bdf8?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard-v1.0.0-Windows-x64.zip)
+[![ZIP Archiv herunterladen](https://img.shields.io/badge/Download-.ZIP_Archiv-38bdf8?style=for-the-badge&logo=zip&logoColor=white)](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard-Windows-x64.zip)
 
 *(Sofort startklar als portable .exe — keine Installation und keine Administratorrechte nötig).*
 
@@ -101,6 +101,17 @@ Klicke einfach auf den Download-Button, um die fertige Anwendung herunterzuladen
    - Wahlweise automatischer Modus (`Auto DDC/CI`), dauerhafte Freigabe (`Immer Frei`) oder dauerhafte Sperre (`Immer Gesperrt`).
    - Frei einstellbare Bildschirm-Grenzwerte (`Links Min X`, `Oben Min Y`, `Rechts Max X`, `Unten Max Y`).
    - Autostart mit Windows per Klick aktivierbar.
+
+---
+
+## 👥 Contributors
+
+| Contributor | Role |
+|---|---|
+| [**Kinimod9**](https://github.com/Kinimod9) | Author & maintainer – idea, hardware testing, project direction |
+| [**Antigravity CLI**](https://antigravity.google) (Google) | AI coding assistant – implementation, debugging & documentation support |
+
+*🇩🇪 GhostScreenGuard wurde von Kinimod9 mit Unterstützung des KI-Coding-Assistenten **Antigravity CLI** von Google entwickelt.*
 
 ---
 
