@@ -3,7 +3,7 @@
 <img src="./assets/banner.svg" alt="GhostScreenGuard — Blocks cursor and windows from powered-off monitors via DDC/CI" width="100%">
 
 <p>
-  <a href="https://github.com/Kinimod9/GhostScreenGuard/releases/latest"><img src="./assets/badge-release.svg" alt="Release v1.0.0" width="74" height="26"></a>&nbsp;&nbsp;<img src="./assets/badge-win.svg" alt="Windows 10 / 11" width="124" height="26">&nbsp;&nbsp;<a href="LICENSE"><img src="./assets/badge-license.svg" alt="MIT License" width="107" height="26"></a>
+  <a href="https://github.com/Kinimod9/GhostScreenGuard/releases/latest"><img src="./assets/badge-release.svg" alt="Release v1.0.0" width="74" height="26"></a>&nbsp;&nbsp;<img src="./assets/badge-win.svg" alt="Windows 10 / 11" width="136" height="26">&nbsp;&nbsp;<a href="LICENSE"><img src="./assets/badge-license.svg" alt="MIT License" width="107" height="26"></a>
 </p>
 
 <p>
@@ -34,6 +34,10 @@ Modern DisplayPort and HDMI monitors (as well as connected TVs) maintain their H
 
 ## Quick Start
 
+Standalone Windows 10/11 tray executable — pure C# / Win32, no installation, no admin rights, and no network access.
+
+> **Tip:** Make sure **DDC/CI** is enabled in your monitor's OSD menu for automatic power detection. For displays without DDC/CI support, double-click the tray icon and set the monitor to `Always Ghost`.
+
 ### Option A: Download Executable (Recommended)
 Download and launch [`GhostScreenGuard.exe`](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard.exe) (or [`GhostScreenGuard-Windows-x64.zip`](https://github.com/Kinimod9/GhostScreenGuard/releases/latest/download/GhostScreenGuard-Windows-x64.zip)). It starts directly in your system tray beside the Windows clock.
 
@@ -44,6 +48,13 @@ git clone https://github.com/Kinimod9/GhostScreenGuard.git
 cd GhostScreenGuard
 .\build.ps1 -Run
 ```
+
+## Windows SmartScreen & Verification
+
+Because `GhostScreenGuard.exe` is an unsigned open-source executable using Win32 mouse hooks (`WH_MOUSE_LL`), **Windows SmartScreen** may initially display an *"Unknown publisher"* prompt on first run (*More info → Run anyway*).
+
+- The complete C# source code is open in [`src/`](src/) and can be compiled locally in ~1 second via `.\build.ps1`.
+- Releases are built automatically via [GitHub Actions](.github/workflows/build.yml).
 
 ## License
 
